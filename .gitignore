@@ -1,0 +1,25 @@
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+data/raw/
+.env
+.venv/
+venv/
+/output/stage5_candidate/
+/output/stage5_candidate_visual_v2/
+
+# Locally acquired data, credentials and generated files
+/data/db/
+*.db
+*.sqlite*
+*.csv
+.env.*
+.streamlit/secrets.toml
+*.pem
+*.key
+.envrc
+.pytest_cache/
+/output/stage5_candidate*/
+*.tmp
+~$*.xlsx

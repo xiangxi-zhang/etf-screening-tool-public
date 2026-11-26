@@ -1,0 +1,50 @@
+project_name: "ETF Suitability Screening & Client Holdings Monitoring Tool"
+project_positioning: "Financial product risk screening and investor suitability monitoring"
+patch_note: "2026-06-25 — locked hfq, provider design, scope boundaries"
+
+benchmark_etf: "510300"
+benchmark_name: "CSI 300 ETF (沪深300)"
+risk_free_rate: 0.02
+
+test_start_date: "2025-01-01"
+test_end_date: "2025-05-31"
+
+full_start_date: "2023-01-01"
+full_end_date: "2026-06-18"
+
+analysis_start_date: "2023-01-01"
+analysis_end_date: "2026-06-18"
+
+data_source:
+  provider: "akshare"
+  design_note: "All AKShare calls should be centralized in scripts/data_fetcher.py. Downstream notebooks and scripts should read from SQLite only."
+  future_providers:
+    - "tushare"
+    - "licensed_market_data_api"
+  request_delay_seconds: 1
+  refresh_existing_data: false
+
+price_adjustment:
+  method: "hfq"
+  chinese_name: "后复权"
+  reason: "hfq is preferred for stored historical price data. For pct_change-based return metrics, hfq and qfq should produce the same daily return series under the same adjustment logic."
+
+scope:
+  v1_assets: "10 A-share ETFs only"
+  not_in_scope:
+    - "A-share individual stocks"
+    - "live trading or real-time data"
+    - "buy/sell signals or investment advice"
+    - "brokerage account connection"
+
+etf_universe:
+  - "510300"
+  - "510500"
+  - "159915"
+  - "588000"
+  - "510880"
+  - "512800"
+  - "512480"
+  - "515050"
+  - "512010"
+  - "159928"

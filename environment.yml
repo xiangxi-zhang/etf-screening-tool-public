@@ -1,0 +1,16 @@
+name: etf-env
+channels:
+  - defaults
+dependencies:
+  - python=3.11
+  - pandas
+  - numpy
+  - matplotlib
+  - openpyxl
+  - sqlalchemy
+  - pyyaml
+  - pip
+  - pip:
+      - akshare
+  - jupyter
+  - ipykernel
