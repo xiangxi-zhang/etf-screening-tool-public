@@ -2,6 +2,8 @@
 
 **Python · SQL · SQLite · Quantitative Financial Analytics · Streamlit**
 
+**[Live Demo — Streamlit Application](https://etf-screening-tool.streamlit.app)**
+
 How can historical ETF risk measures be translated into practical rules for evaluating client portfolios?
 
 I developed this project to analyze the risk–return characteristics of 10 A-share ETFs, classify their risk levels, and identify potential mismatches between investment products and client risk profiles. The system combines historical data processing, quantitative financial calculations, rule-based screening, portfolio analysis, and historical backtesting. A Streamlit application lets users transfer weight between two ETFs and see which alerts appear, resolve, or persist.
@@ -208,6 +210,8 @@ Additional figures: [Maximum drawdown](output/charts/max_drawdown_bar.png) and [
 
 ## Interactive Streamlit application
 
+The interactive application is deployed on Streamlit Community Cloud.
+
 The application lets a user select a mock client and transfer weight from an existing ETF holding to another ETF in the universe. Each scenario starts from the original portfolio. Transfers use integer basis points internally, preserve exactly 100% total weight, and cannot exceed the source holding.
 
 The application calls the same suitability evaluator used in the historical analysis. Alerts are compared by their logical identities and grouped into **Newly Triggered**, **Resolved**, and **Unchanged**, with explanations based on the relevant weights, ratings, and thresholds.
@@ -217,6 +221,12 @@ For example, Client B (C4) can transfer 20 percentage points from communications
 The application checks the analytical snapshot's integrity and client identities before enabling screening. Reset restores the baseline, and invalid snapshots stop screening without exposing internal file paths. The what-if analysis evaluates rule-based alerts; it does not recalculate historical portfolio performance after each transfer.
 
 See [Streamlit entrypoint](web/app.py) and [scenario engine](scripts/scenario.py).
+
+![Interactive ETF suitability screening application](docs/images/streamlit_demo.png)
+
+*Interactive allocation scenario: transferring 20 percentage points between two ETFs for Client B.*
+
+[View the complete application walkthrough (PDF)](docs/streamlit_demo.pdf)
 
 ## Validation and testing
 
